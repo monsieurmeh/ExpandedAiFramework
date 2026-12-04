@@ -83,9 +83,9 @@ namespace ExpandedAiFramework
         [HarmonyPatch(typeof(BaseAi), nameof(BaseAi.Update))]
         internal class BaseAiPatches_Update
         {
-            private static bool Prefix()
+            private static bool Prefix(BaseAi __instance)
             {
-                return false;
+                return !Manager.CustomAis.ContainsKey(__instance.GetHashCode());
             }
         }
 
